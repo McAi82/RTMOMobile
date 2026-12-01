@@ -1,0 +1,81 @@
+{
+  "expo": {
+    "name": "rtmo-mobile",
+    "slug": "rtmo-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/rtmo-logo.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "scheme": "rtmo",
+    "splash": {
+      "image": "./assets/rtmo-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "RTMO needs camera access for face verification and attendance photos.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.balasabascoder.rtmomobile"
+    },
+    "android": {
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/rtmo-logo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.balasabascoder.rtmomobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "react-native-fast-tflite",
+        {
+          "enableCoreMLDelegate": true,
+          "enableAndroidGpuLibraries": true
+        }
+      ],
+      "expo-router",
+      "expo-build-properties",
+      "expo-sqlite",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow RTMO to access your location for attendance tracking."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      "expo-font",
+      "@maplibre/maplibre-react-native",
+      "expo-secure-store",
+      "react-native-fast-tflite"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "cfaeef77-feb5-4eb6-8440-e5b72574ba16"
+      }
+    }
+  }
+}
